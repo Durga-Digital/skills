@@ -1,8 +1,8 @@
 ---
 name: jessse-brand
-description: Use Jessse Brand persona, public evidence and review feedback to plan or revise content, propose reusable guidance, resume recurring work, save supplied performance observations, manage media and Brand deliverables, and schedule owner-approved content through an already connected Jessse MCP server. Use when creating, reviewing or continuing work for a Jessse Brand with the user’s external agent.
+description: Use Jessse Brand persona, selected check-ins, public evidence and review feedback to plan or revise content, propose reusable guidance, resume recurring work, save supplied performance observations, manage media and Brand deliverables, and schedule owner-approved content through an already connected Jessse MCP server. Use when creating, reviewing or continuing work for a Jessse Brand with the user’s external agent.
 metadata:
-  version: "1.8"
+  version: "1.9"
 ---
 
 # Work with a Jessse Brand
@@ -40,6 +40,30 @@ and revision, a stable requestId, and workspace read/write consent. Preferences
 stay proposed until owner approval; factual corrections enter truth review as
 sensitive proposals. Do not accept your own proposals, treat a factual correction
 as style guidance, or silently widen a Brand preference to account scope.
+
+## Spoken or typed Brand check-ins
+
+Use the connected agent's conversation and any available voice input. Jessse does
+not host calls or require a separate voice provider. Host voice and tool support
+vary; typed input uses the same workflow.
+
+- Refresh `get_connection`, then `prepare_brand_task` for the approved Brand with
+  rich Brand-context and workspace-read access. Read `get_brand_check_ins` with
+  separate check-in read consent; follow `nextAfter` through `after`. Previous
+  summaries are historical submissions, not approved Brand facts.
+- Ask one useful question at a time. Show the proposed summary and selected owner
+  excerpts and confirm what the user wants saved; do not upload an entire private
+  conversation or audio. Each proposed fact, preference or decision must quote a
+  supplied excerpt exactly. Preserve
+  uncertainty and distinguish the user's experience from outside research.
+- `save_brand_check_in` requires check-in read/write consent. Save the supplied
+  summary, selected excerpts and requested proposals using a stable requestId.
+  Facts and preferences stay proposed; open decisions require owner review.
+  Return the saved check-in and review links. Saving does not approve knowledge,
+  create drafts, start work or establish a schedule.
+- For recurring check-ins, configure recurrence only in a supported harness when
+  requested. Every occurrence refreshes Brand context and previous check-ins.
+  Jessse reminders and saved cadence do not activate or change that schedule.
 
 ## Establish context
 
@@ -87,6 +111,16 @@ For research, follow [the Jessse research skill](https://github.com/Durga-Digita
 - Use `list_campaigns` / `get_campaign` before continuing a campaign. Follow `nextCursor` for all plan items. `create_campaign` saves the supplied brief and explicit start/deadline. `update_campaign` uses the campaign revision, replaces a supplied brief, and can archive the campaign. Archiving does not cancel post schedules.
 - `add_campaign_item` uses the current campaign revision. `update_campaign_item` and `remove_campaign_item` use the item's revision. Items are planned by date, with `sortOrder` resolving order on the same date. Optional `ideaId` / `postId` links must share its Brand and pillar and need their own read permissions. Omitted links stay; null unlinks. Removing a plan item preserves the linked content. Intended plan dates never schedule publication.
 - `create_content_series` and `update_content_series` save the reusable brief, existing pillar and preferred weekly cadence. They do not start work, spend AI credits or control any scheduler. Read the current revision and account timezone with `get_content_series` before editing; Sunday is 0. Configure the actual task in the user's harness.
+
+For campaign deliverables, read current item state before creating work. Save
+supplied social drafts with the content tools and link their IDs through
+`update_campaign_item`; this requires the corresponding content read permissions.
+For `episode_guide` items, read `get_campaign_material` with campaign-read and
+Brand-work-read consent. `save_campaign_material` additionally needs campaign-write
+and Brand-work-write. Use the current item revision as `expectedRevision`, a stable
+requestId, and supplied `material.title` / `material.markdown`. Saves retain earlier
+guide revisions and do not start execution runs. Reread on conflicts. There is no
+campaign Draft all operation; the user's agent performs each requested deliverable.
 
 ## Recurring Brand Operator and series work
 
