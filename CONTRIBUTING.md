@@ -2,8 +2,8 @@
 
 ## Add a skill
 
-1. Choose the app folder under `skills/`: `jessse`, `conclude`, `jettworth` or `narada`.
-2. Add a directory named `<app>-<workflow>` containing `SKILL.md`.
+1. Choose the app folder under `skills/` for `jessse`, `conclude`, `jettworth`, `klippies` or `narada`.
+2. Add a directory named `<app>-<workflow>` containing `SKILL.md`. The single Klippies entry uses `klippies` to match its existing Studio shortcut.
 3. Include YAML frontmatter with a unique `name` matching the directory and a concise `description`. Use lowercase letters, numbers and hyphens for names.
 4. Describe real prerequisites, the workflow, tool permissions, recovery behavior and how to report results. Verify tool names against the app's current contract.
 5. Add supporting files inside the skill directory only when they are needed. A skill must work when installed by itself: do not rely on another skill's relative filesystem location.
@@ -28,6 +28,10 @@ agent. Verify permission failures and retry behavior where applicable; a success
 catalog listing alone does not prove a live workflow works.
 
 ## Source ownership
+
+For Klippies, keep the public entry in sync with the shortcut bundled in Studio.
+Specialist workflows live in Klippies and are served through MCP. Publish only
+the entry skill and catalog documentation here.
 
 Maintain public skills here. Jessse's initial skills were imported from its
 existing public skill endpoints. Those app-hosted copies still exist; while both
